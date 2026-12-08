@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Shagun Dry Fruits — Animations & Scroll Interactions
+   Compositor-only transforms and opacity; respects prefers-reduced-motion.
+   ========================================================================== */
+
+/* --- 1. Continuous Horizontal Marquee (Inspired by Henrietta Hero Ticker) --- */
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 28px;
+  padding-right: 28px;
+  animation: marqueeScroll 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-bar:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* --- 2. Page-Load Hero Stagger Sequence --- */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-animate {
+  opacity: 0;
+  animation: heroRise 0.72s var(--ease-out-expo) forwards;
+}
+
+.hero-animate.delay-1 { animation-delay: 0.06s; }
+.hero-animate.delay-2 { animation-delay: 0.16s; }
+.hero-animate.delay-3 { animation-delay: 0.28s; }
+.hero-animate.delay-4 { animation-delay: 0.38s; }
+
+/* Subtle gentle float on hero packaging showcase */
+@keyframes softFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.hero-pack-primary {
+  animation: softFloat 5.6s ease-in-out infinite;
+}
+
+.hero-pack-secondary {
+  animation: softFloat 6.4s ease-in-out 0.8s infinite;
+}
+
+/* --- 3. Staggered Roll-Up Nav Link Hover (Henrietta Signature) --- */
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  height: 26px;
+}
+
+.nav-link-inner {
+  display: inline-block;
+  transition: transform 200ms var(--ease-out-expo);
+}
+
+.nav-link::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 0;
+  top: 100%;
+  color: var(--color-forest);
+  font-weight: 600;
+  transition: transform 200ms var(--ease-out-expo);
+}
+
+.nav-link:hover .nav-link-inner,
+.nav-link:focus-visible .nav-link-inner {
+  transform: translateY(-105%);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: translateY(-100%);
+}
+
+/* --- 4. Scroll-Triggered Reveal (IntersectionObserver) --- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--duration-reveal) var(--ease-out-expo),
+    transform var(--duration-reveal) var(--ease-out-expo);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* If JS fails or has not run yet, keep no-js graceful fallback */
+.no-js [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- 5. Burger Line Morph Animation (Mobile Header) --- */
+.burger-line {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background-color: var(--color-forest);
+  border-radius: 2px;
+  transition: transform 220ms var(--ease-out-expo), opacity 160ms ease;
+}
+
+.burger-btn[aria-expanded="true"] .burger-line.top {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.burger-btn[aria-expanded="true"] .burger-line.middle {
+  opacity: 0;
+}
+
+.burger-btn[aria-expanded="true"] .burger-line.bottom {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* --- 6. Toast Feedback Animation --- */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.toast-notification.is-shown {
+  display: flex;
+  animation: toastIn 220ms var(--ease-out-expo) forwards;
+}
+
+/* --- 7. Reduced Motion Compliance --- */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .hero-animate,
+  .hero-pack-primary,
+  .hero-pack-secondary {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .nav-link-inner,
+  .nav-link::after,
+  .product-card,
+  .product-pack-img,
+  .btn,
+  .seal-cta {
+    transition: none !important;
+  }
+}

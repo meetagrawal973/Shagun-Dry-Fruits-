@@ -1,0 +1,17 @@
+{
+  "name": "shagun-dry-fruits",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Pure HTML5, CSS3, and vanilla JavaScript static website for Shagun Dry Fruits (Vinod Trading Company, Jaipur).",
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist",
+    "lint": "node --check js/products-data.js && node --check js/animations.js && node --check js/cart.js && node --check js/chat.js && node --check js/main.js"
+  },
+  "devDependencies": {
+    "vite": "^8.3.0"
+  }
+}

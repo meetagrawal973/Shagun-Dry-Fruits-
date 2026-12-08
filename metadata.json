@@ -1,0 +1,6 @@
+{
+  "name": "Shagun Dry Fruits",
+  "description": "Official storefront for Shagun Dry Fruits — vacuum-packed walnuts, Mamra almonds, California pistachios, raw cashews, and sun-dried anjeer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

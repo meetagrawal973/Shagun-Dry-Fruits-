@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Shagun Dry Fruits — Design Tokens & Variables
+   Warm Ivory · Deep Forest Green · Subtle Antique Gold
+   ========================================================================== */
+
+:root {
+  /* Color Palette (60% Ivory Canvas / 30% Surfaces / 10% Forest Green & Gold) */
+  --color-ivory: #FAF6EE;
+  --color-ivory-deep: #F2EBDD;
+  --color-surface: #FFFDF8;
+  --color-studio-white: #FFFFFF;
+
+  --color-forest: #11392B;
+  --color-forest-hover: #0A261C;
+  --color-forest-soft: #1E5240;
+  --color-forest-tint: rgba(17, 57, 43, 0.06);
+
+  --color-gold: #B88E2F;
+  --color-gold-bright: #C59B38;
+  --color-gold-light: #E6CF8B;
+  --color-gold-hairline: rgba(184, 142, 47, 0.34);
+
+  --color-ink: #1B2420;
+  --color-ink-muted: #4D5953;
+  --color-ink-subtle: #6E7A73;
+  --color-on-dark: #FAF6EE;
+  --color-on-dark-muted: rgba(250, 246, 238, 0.78);
+
+  --color-border: rgba(17, 57, 43, 0.13);
+  --color-border-strong: rgba(17, 57, 43, 0.24);
+  --color-error: #9B2C2C;
+  --color-success: #165B3D;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Type Scale */
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-h3: clamp(1.45rem, 2.2vw, 2rem);
+  --text-h2: clamp(1.9rem, 3.2vw, 2.85rem);
+  --text-h1: clamp(2.45rem, 5.1vw, 4.5rem);
+
+  /* Layout & Spacing */
+  --container-max: 1200px;
+  --container-narrow: 920px;
+  --gutter: clamp(16px, 3vw, 32px);
+  --section-py: clamp(56px, 7.5vw, 100px);
+
+  /* Elevation & Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  --shadow-header: 0 10px 30px rgba(17, 57, 43, 0.08);
+  --shadow-card: 0 14px 36px rgba(17, 57, 43, 0.08);
+  --shadow-card-hover: 0 22px 48px rgba(17, 57, 43, 0.13);
+  --shadow-pack: 0 16px 32px rgba(17, 57, 43, 0.12);
+  --shadow-drawer: -12px 0 40px rgba(17, 57, 43, 0.16);
+
+  /* Motion Curves & Durations */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --duration-fast: 160ms;
+  --duration-med: 280ms;
+  --duration-reveal: 680ms;
+}
